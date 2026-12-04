@@ -863,8 +863,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media(max-width:600px){.lay label{font-size:12px;padding:2px 8px}}
 .cm{position:absolute;transform:translate(-50%,calc(-100% - 10px));display:block;background:var(--card);color:var(--ink);border:2px solid var(--teal);border-radius:8px;padding:2px 8px;font-weight:800;font-size:15px;line-height:1.15;text-align:center;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .rl{position:absolute;transform:translate(-50%,calc(-100% - 5px));white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--card) 82%,transparent);border-left:3px solid var(--c);padding:0 5px;border-radius:3px;cursor:pointer;pointer-events:auto}
-.rn{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--ink);cursor:pointer;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 2px var(--land),0 0 2px var(--land)}
-.rn.fl{font-weight:800;background:color-mix(in srgb,var(--card) 88%,transparent);border-left:3px solid var(--c);padding:0 5px;border-radius:3px;text-shadow:none}
+.rlab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--ink);cursor:pointer;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 2px var(--land),0 0 2px var(--land)}
+.rlab.fl{font-weight:800;background:color-mix(in srgb,var(--card) 88%,transparent);border-left:3px solid var(--c);padding:0 5px;border-radius:3px;text-shadow:none}
 .pn{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mute);pointer-events:none;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 2px var(--land)}
 .pn.r0{font-size:14px;color:var(--ink)}.pn.r2{font-size:11px;font-weight:600;font-style:italic;letter-spacing:0}.pn.poi{font-weight:600;letter-spacing:0;font-size:11px}
 .leg .ds{display:inline-block;width:22px;height:0;border-top:4px dashed var(--claret);vertical-align:middle;margin-right:6px}
@@ -896,6 +896,34 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leg .ln{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .leg .yr{display:inline-block;border:2px solid var(--claret);border-left-width:6px;border-radius:3px;font-size:10.5px;font-weight:800;padding:0 3px;margin-right:6px;line-height:13px}
 @media(prefers-reduced-motion:reduce){.am.ko::before{animation:none}}
+/* sondage par rue */
+form fieldset{border:0;border-top:1px solid var(--line);margin:6px 0 0;padding:12px 0 0}
+form legend{font-weight:800;font-size:15px;padding:0 0 4px}
+form .q select{margin:0;max-width:100%;width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-size:16px}
+form .q .hint{font-weight:400;color:var(--mute);font-size:13px}
+.req{color:var(--claret)}
+.tr{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.tr th,.tr td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.tr td.n{text-align:right;font-variant-numeric:tabular-nums}
+/* chatbot */
+#chatbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:1200;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#chat{padding:0;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:1201;width:min(420px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
+#chat header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+#chat header b{flex:1}
+#chat header button{border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;line-height:1;padding:2px 6px}
+#chatlog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chm{max-width:88%;padding:8px 11px;border-radius:12px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.chm.u{align-self:flex-end;background:var(--ink);color:var(--bg);white-space:pre-wrap}
+.chm.a{align-self:flex-start;background:var(--bg)}
+.chm.a p{margin:0 0 6px}.chm.a p:last-child{margin:0}.chm.a ul{margin:0 0 6px;padding-left:18px}
+.chm.e{align-self:flex-start;color:var(--claret);font-size:13.5px}
+.chm.w{color:var(--mute)}
+#chatsugg{display:flex;flex-wrap:wrap;gap:6px}
+#chatsugg button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer;text-align:left}
+#chatform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+#chatin{flex:1;font:inherit;font-size:16px;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);max-height:120px}
+#chat .note{padding:0 12px 8px;font-size:12px}
+#chat[hidden],#chatbtn[hidden]{display:none}
 </style>
 
 <nav><div class="wrap">
@@ -996,24 +1024,45 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div></section>
 
 <section class="page" id="p-consultation" hidden><div class="wrap">
-  <h2>Consultation citoyenne</h2>
-  <p class="lede">2 minutes. Seule votre commune s'affiche à côté de vos commentaires, pas votre nom ; les gestionnaires du site peuvent toutefois relier une réponse à un compte.</p>
+  <h2>Consultation citoyenne : le trafic dans votre rue</h2>
+  <p class="lede">3 minutes, sans compte. Le questionnaire est anonyme : ni nom, ni adresse, ni adresse IP ne sont enregistrés. Vous pouvez modifier vos réponses depuis ce navigateur. Une rue n'apparaît dans les résultats qu'à partir de 3 réponses ; les commentaires libres ne sont pas publiés.</p>
   <div id="dbstate" class="msg" hidden></div>
   <div class="cols" style="margin-top:12px">
-    <div class="card"><h3>Résultats en direct <span class="note" id="rcount"></span></h3><div id="results"><p class="note">En attente des réponses…</p></div></div>
-    <form class="card" id="survey">
+    <form class="card" id="survey" autocomplete="off">
       <h3>Questionnaire</h3>
-      <div class="q"><b>Commune de résidence</b><select id="q-commune" required></select></div>
-      <div class="q"><b>Mode de déplacement principal</b><div class="opts" id="q-mode"></div></div>
-      <div class="q"><b>Destination la plus fréquente</b><div class="opts" id="q-dest"></div></div>
-      <div class="q"><b>Trafic supportable dans votre rue ? (1 à 5)</b><div class="scale" id="q-trafic"></div></div>
-      <div class="q"><b>En sécurité à pied et à vélo ? (1 à 5)</b><div class="scale" id="q-secu"></div></div>
-      <div class="q"><b>Vos 3 priorités</b><div class="opts" id="q-prio"></div></div>
-      <button class="btn pri" id="send" type="submit">Envoyer</button>
+      <fieldset><legend>Votre rue</legend>
+        <div class="q"><b>Commune <span class="req">*</span></b><select id="q-commune" required></select></div>
+        <div class="q"><b>Rue <span class="req">*</span> <span class="hint">(commencez à taper, choisissez dans la liste)</span></b><input type="text" id="q-rue" list="rues-list" maxlength="100" required placeholder="ex. Avenue Lambermont"><datalist id="rues-list"></datalist></div>
+        <div class="q"><b>Vous êtes</b><div class="opts" id="q-profil"></div></div>
+      </fieldset>
+      <fieldset><legend>Le trafic</legend>
+        <div class="q"><b>Comment estimez-vous le trafic dans votre rue ? <span class="req">*</span></b><div class="scale" id="q-trafic"></div></div>
+        <div class="q"><b>Depuis deux ans, le trafic est…</b><div class="opts" id="q-evolution"></div></div>
+        <div class="q"><b>Moments les plus chargés <span class="hint">(plusieurs choix)</span></b><div class="opts" id="q-moments"></div></div>
+        <div class="q"><b>La vitesse des véhicules est…</b><div class="opts" id="q-vitesse"></div></div>
+        <div class="q"><b>Camions et camionnettes de livraison</b><div class="opts" id="q-poids_lourds"></div></div>
+        <div class="q"><b>La plupart des véhicules ne font que traverser la rue ?</b><div class="opts" id="q-transit"></div></div>
+      </fieldset>
+      <fieldset><legend>Bruit</legend>
+        <div class="q"><b>Le bruit du trafic chez vous est…</b><div class="opts" id="q-bruit"></div></div>
+        <div class="q"><b>Il vous réveille ou vous empêche d'ouvrir les fenêtres…</b><div class="opts" id="q-bruit_nuit"></div></div>
+      </fieldset>
+      <fieldset><legend>Sécurité</legend>
+        <div class="q"><b>À pied, dans votre rue, vous vous sentez…</b><div class="opts" id="q-secu_pied"></div></div>
+        <div class="q"><b>À vélo, dans votre rue, vous vous sentez…</b><div class="opts" id="q-secu_velo"></div></div>
+        <div class="q"><b>Laisseriez-vous un enfant de 10 ans y aller seul, à pied ou à vélo ?</b><div class="opts" id="q-enfants"></div></div>
+      </fieldset>
+      <fieldset><legend>Ce qu'il faudrait faire</legend>
+        <div class="q"><b>Mesures souhaitées <span class="hint">(3 au maximum)</span></b><div class="opts" id="q-mesures"></div></div>
+        <div class="q"><b>Votre mode de déplacement principal</b><div class="opts" id="q-mode"></div></div>
+        <div class="q"><b>Commentaire <span class="hint">(facultatif, non publié ; n'y indiquez pas votre nom)</span></b><textarea id="q-commentaire" rows="3" maxlength="600"></textarea></div>
+      </fieldset>
+      <button class="btn pri" id="send" type="submit">Envoyer mes réponses</button>
       <p class="note" id="smsg"></p>
     </form>
+    <div class="card"><h3>Résultats en direct <span class="note" id="rcount"></span></h3><div id="results"><p class="note">Chargement des résultats…</p></div></div>
   </div>
-  <div class="cols" style="margin-top:14px">
+<div class="cols" style="margin-top:14px">
     <form class="card" id="cform">
       <h3>Laisser un commentaire</h3>
       <div class="q"><b>Thème</b><select id="c-theme"></select></div>
@@ -1032,11 +1081,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <ol class="src" id="slist"></ol>
 </div></section>
 </main>
+<button type="button" id="chatbtn" hidden>💬 Poser une question</button>
+<section id="chat" hidden role="dialog" aria-label="Assistant mobilité">
+  <header><b>Assistant mobilité</b><button type="button" id="chatclose" aria-label="Fermer">×</button></header>
+  <div id="chatlog" aria-live="polite"><div class="chm a"><p>Bonjour ! Posez une question sur la mobilité à Ottignies-LLN et dans les communes voisines : alertes, trafic d'une rue, projets, recommandations.</p></div><div id="chatsugg"></div></div>
+  <p class="note">Réponses générées par une IA à partir des données du site : vérifiez les sources citées.</p>
+  <form id="chatform"><textarea id="chatin" rows="1" maxlength="1500" placeholder="Votre question…" aria-label="Votre question"></textarea><button class="btn pri" id="chatsend" type="submit">Envoyer</button></form>
+</section>
 <footer><div class="wrap">Diagnostic indépendant fondé sur des données publiques, décembre 2026. Tracés schématiques ; estimations signalées.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 {
+// Configuration du site public. La clé anon Supabase est publique par conception (droits limités par RLS).
+// Laisser vide : le sondage reste fermé et le chatbot n'utilise que le moteur claude.ai.
+const CFG={supabaseUrl:"",supabaseAnon:""};
 const S={
 s1:["IBZ – Population au 1/1/2025","https://www.ibz.rrn.fgov.be/sites/default/files/documents/fr/population/statistiques/population-bevolking-20250101.pdf"],
 s2:["Citypopulation – Ottignies-Louvain-la-Neuve (Statbel)","https://www.citypopulation.de/en/belgium/brabantwallon/nivelles/25121__ottignies_louvain_la_neuv"],
@@ -1746,7 +1805,7 @@ function drawLabels(){
  cand.sort((a,b)=>(b[0]===sel)-(a[0]===sel)||OSM.s[b[0]][7]-OSM.s[a[0]][7]||OSM.s[a[0]][2]-OSM.s[b[0]][2]||OSM.s[b[0]][3]-OSM.s[a[0]][3]);
  let n=0;for(const [i,ll] of cand){if(n>110)break;const S=OSM.s[i],fl=S[7]>0||i===sel;
   if(!free(ll,S[0].length*(fl?7:6.3)+(fl?16:6),fl?18:14))continue;n++;
-  put(ll,`<span class="rn ${fl?"fl":""}" style="--c:${i===sel&&!S[7]?"var(--ink)":sCol(i)}">${esc(S[0])}</span>`,"w"+i,fl?60:-100)}
+  put(ll,`<span class="rlab ${fl?"fl":""}" style="--c:${i===sel&&!S[7]?"var(--ink)":sCol(i)}">${esc(S[0])}</span>`,"w"+i,fl?60:-100)}
 }
 function showTip(ev,txt){if(!ev||ev.pointerType==="touch")return;const bx=mapEl.getBoundingClientRect();tip.textContent=txt;tip.hidden=false;tip.style.left=Math.min(ev.clientX-bx.left+12,bx.width-250)+"px";tip.style.top=(ev.clientY-bx.top+14)+"px"}
 /* which streets / alerts are highlighted */
@@ -2081,29 +2140,84 @@ if(st.com&&(location.hash===""||location.hash==="#alertes"))setTimeout(()=>flyTo
 /* ---------- CONSULTATION ---------- */
 const COMMUNES=C.map(c=>c.n).concat(["Autre commune"]);
 const MODES=["Voiture seul","Covoiturage","Train","Bus","Vélo","À pied","Autre"];
-const DESTS=["Louvain-la-Neuve","Ottignies","Wavre","Bruxelles","Autre"];
-const PRIOS=["Sécurité des abords d'écoles","Moins de trafic de transit","Pistes cyclables sûres","Plus de bus","Meilleurs trains","Moins de bruit","Stationnement","Trottoirs et traversées","Fluidité aux heures de pointe"];
 const CTHEMES=["Trafic","Sécurité","Vélo","Piétons","Transports publics","Stationnement","Bruit et pollution","Autre"];
+// Questions du sondage par rue : les valeurs doivent rester alignées sur supabase/migrations/*_sondage_rues.sql
+const SQ={
+  profil:["Habitant·e de la rue","Habitant·e d'une rue voisine","J'y travaille ou j'y étudie"],
+  trafic:["faible","acceptable","moyen","fort","inacceptable"],
+  evolution:["en baisse","stable","en hausse","je ne sais pas"],
+  moments:["matin","midi","fin de journée","soir et nuit","week-end"],
+  vitesse:["lente","adaptée","trop rapide","dangereuse"],
+  poids_lourds:["rares","réguliers","fréquents"],
+  transit:["oui","en partie","non","je ne sais pas"],
+  bruit:["pas gênant","un peu gênant","gênant","très gênant"],
+  bruit_nuit:["jamais","parfois","souvent"],
+  secu_pied:["en sécurité","plutôt en sécurité","peu sûr","dangereux"],
+  secu_velo:["en sécurité","plutôt en sécurité","peu sûr","dangereux","je ne roule pas à vélo"],
+  enfants:["oui","avec hésitation","non","pas concerné"],
+  mesures:["zone 30","ralentisseurs","contrôles de vitesse","sens unique","interdiction aux poids lourds","rue scolaire","fermeture au transit","piste cyclable","trottoirs et traversées","rien à changer"],
+  mode:MODES
+};
+const SMULTI={moments:1,mesures:1};
+const SLAB={trafic:"Trafic dans la rue",bruit:"Bruit du trafic",secu_pied:"Sécurité à pied",secu_velo:"Sécurité à vélo",vitesse:"Vitesse des véhicules",mesures:"Mesures souhaitées",commune:"Commune des répondants"};
 const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join("");
-document.getElementById("q-commune").innerHTML=`<option value="">Choisir…</option>`+opt(COMMUNES);
-document.getElementById("c-theme").innerHTML=opt(CTHEMES);
-const chips=(id,arr,type,name)=>document.getElementById(id).innerHTML=arr.map(x=>`<label><input type="${type}" name="${name}" value="${esc(x)}">${esc(x)}</label>`).join("");
-chips("q-mode",MODES,"radio","mode");chips("q-dest",DESTS,"radio","dest");chips("q-prio",PRIOS,"checkbox","prio");
-const scale=(id,name)=>document.getElementById(id).innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="${name}" value="${n}">${n}</label>`).join("");
-scale("q-trafic","trafic");scale("q-secu","secu");
-document.getElementById("q-prio").addEventListener("change",e=>{const ch=[...document.querySelectorAll('[name=prio]:checked')];if(ch.length>3)e.target.checked=false});
-
-const dbState=document.getElementById("dbstate");
-const say=(el,t)=>{el.textContent=t};
-let db=null,uid=null,owner=false,comments=[],cf="Tous";
-function bars(title,counts,total){const ent=Object.entries(counts).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...ent.map(e=>e[1]));return `<h3 style="font-size:16px;margin-top:14px">${title}</h3>`+(ent.length?ent.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar" style="width:${v/mx*100}%"></div><span class="v">${total?Math.round(v/total*100)+" %":v}</span></div>`).join(""):'<p class="note">—</p>')}
-function renderResults(docs){
-  const n=docs.length;say(document.getElementById("rcount"),n?`(${n} réponse${n>1?"s":""})`:"");
-  if(!n){document.getElementById("results").innerHTML='<p class="note">Aucune réponse pour l\'instant. Soyez le premier ou la première.</p>';return}
-  const cnt=f=>docs.reduce((m,d)=>{const v=d[f];(Array.isArray(v)?v:[v]).forEach(x=>{if(typeof x==="string"&&x)m[x]=(m[x]||0)+1});return m},{});
-  const avg=f=>{const v=docs.map(d=>+d[f]).filter(x=>x>=1&&x<=5);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toLocaleString("fr-BE",{maximumFractionDigits:1}):"—"};
-  document.getElementById("results").innerHTML=`<div class="kp"><div><b>${avg("trafic")} / 5</b><span>trafic supportable dans ma rue</span></div><div><b>${avg("secu")} / 5</b><span>sécurité à pied et à vélo</span></div></div>`+bars("Priorités citées",cnt("prio"),0)+bars("Mode principal",cnt("mode"),n)+bars("Commune des répondants",cnt("commune"),n);
+const $id=id=>document.getElementById(id);
+$id("q-commune").innerHTML=`<option value="">Choisir…</option>`+opt(COMMUNES);
+$id("c-theme").innerHTML=opt(CTHEMES);
+for(const[k,arr]of Object.entries(SQ)){const el=$id("q-"+k);if(el)el.innerHTML=arr.map(x=>`<label><input type="${SMULTI[k]?"checkbox":"radio"}" name="${k}" value="${esc(x)}">${esc(x)}</label>`).join("")}
+$id("q-mesures").addEventListener("change",e=>{if(document.querySelectorAll("[name=mesures]:checked").length>3)e.target.checked=false});
+// Liste des rues de la commune choisie, à partir du fond OpenStreetMap
+// Données OpenStreetMap : celles de la carte si elle est déjà chargée, sinon un chargement à la demande
+let osmP=null;
+const getOsm=()=>OSM?Promise.resolve(OSM):(osmP??=fetch("osm-data.json").then(r=>r.json()));
+async function fillRues(){
+  const cn=$id("q-commune").value,c=C.find(x=>x.n===cn),ci=c?CIDS.indexOf(c.id):-2;
+  let d;try{d=await getOsm()}catch(e){return}
+  const names=[...new Set(d.s.filter(s=>ci===-2||s[1]===ci).map(s=>s[0]))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fr"));
+  $id("rues-list").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
 }
+$id("q-commune").addEventListener("change",fillRues);
+$id("q-commune").addEventListener("focus",fillRues,{once:true});
+
+const dbState=$id("dbstate");
+const say=(el,t)=>{el.textContent=t};
+const SUPA=CFG.supabaseUrl&&CFG.supabaseAnon;
+const rpc=async(fn,body)=>{const r=await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.supabaseAnon,Authorization:"Bearer "+CFG.supabaseAnon},body:JSON.stringify(body||{})});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null};
+let respId=null;try{respId=localStorage.getItem("mob-repondant")}catch(e){}
+function newId(){return crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16))}
+
+function bars(title,counts,total,order){counts=counts||{};const ent=order?order.filter(k=>counts[k]).map(k=>[k,counts[k]]):Object.entries(counts).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...ent.map(e=>e[1]));return `<h3 style="font-size:16px;margin-top:14px">${esc(title)}</h3>`+(ent.length?ent.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar" style="width:${v/mx*100}%"></div><span class="v">${total?Math.round(v/total*100)+" %":v}</span></div>`).join(""):'<p class="note">—</p>')}
+function renderResults(R){
+  const n=R?.total||0;say($id("rcount"),n?`(${n} réponse${n>1?"s":""})`:"");
+  if(!n){$id("results").innerHTML='<p class="note">Aucune réponse pour l\'instant. Soyez le premier ou la première.</p>';return}
+  const Q=R.questions||{},sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0),pct=(o,ks)=>{const t=sum(o);return t?Math.round(ks.reduce((a,k)=>a+(o?.[k]||0),0)/t*100)+" %":"—"};
+  let h=`<div class="kp"><div><b>${pct(Q.trafic,["fort","inacceptable"])}</b><span>jugent le trafic fort ou inacceptable</span></div><div><b>${pct(Q.bruit,["gênant","très gênant"])}</b><span>trouvent le bruit gênant</span></div><div><b>${pct(Q.secu_pied,["peu sûr","dangereux"])}</b><span>ne se sentent pas en sécurité à pied</span></div><div><b>${pct(Q.vitesse,["trop rapide","dangereuse"])}</b><span>trouvent la vitesse excessive</span></div></div>`;
+  const rues=R.rues||[];
+  h+=`<h3 style="font-size:16px;margin-top:14px">Rues avec au moins 3 réponses</h3>`+(rues.length?`<div style="overflow-x:auto"><table class="tr"><thead><tr><th>Rue</th><th>Rép.</th><th title="1 faible … 5 inacceptable">Trafic /5</th><th>Bruit gênant</th><th>Insécurité</th></tr></thead><tbody>${rues.slice(0,25).map(r=>`<tr><td><b>${esc(r.rue)}</b><br><span class="note">${esc(r.commune)}</span></td><td class="n">${r.n}</td><td class="n">${String(r.trafic_moyen).replace(".",",")}</td><td class="n">${Math.round(r.bruit_genant/r.n*100)} %</td><td class="n">${Math.round(r.insecurite/r.n*100)} %</td></tr>`).join("")}</tbody></table></div>`:'<p class="note">Pas encore de rue avec 3 réponses.</p>');
+  h+=bars(SLAB.trafic,Q.trafic,sum(Q.trafic),SQ.trafic)+bars(SLAB.bruit,Q.bruit,sum(Q.bruit),SQ.bruit)+bars(SLAB.secu_pied,Q.secu_pied,sum(Q.secu_pied),SQ.secu_pied)+bars(SLAB.secu_velo,Q.secu_velo,sum(Q.secu_velo),SQ.secu_velo)+bars(SLAB.vitesse,Q.vitesse,sum(Q.vitesse),SQ.vitesse)+bars(SLAB.mesures,Q.mesures,0)+bars(SLAB.commune,Q.commune,n);
+  $id("results").innerHTML=h;
+}
+async function loadResults(){try{renderResults(await rpc("resultats_sondage"))}catch(e){$id("results").innerHTML='<p class="note">Les résultats sont indisponibles pour le moment.</p>'}}
+if(SUPA){loadResults();if(respId)say($id("smsg"),"Vous avez déjà répondu depuis ce navigateur ; un nouvel envoi remplacera vos réponses.")}
+else{$id("results").innerHTML='<p class="note">Le sondage n\'est pas encore ouvert.</p>';$id("send").disabled=true;say($id("smsg"),"Le sondage sera ouvert prochainement.")}
+
+$id("survey").addEventListener("submit",async e=>{
+  e.preventDefault();const m=$id("smsg");if(!SUPA)return;
+  const v=n=>document.querySelector(`[name="${n}"]:checked`)?.value||"";
+  const vs=n=>[...document.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
+  const data={commune:$id("q-commune").value,rue:$id("q-rue").value.trim(),commentaire:$id("q-commentaire").value.trim()};
+  for(const k of Object.keys(SQ))data[k]=SMULTI[k]?vs(k):v(k);
+  if(!data.commune||!data.rue||!data.trafic){say(m,"Indiquez au moins votre commune, votre rue et le niveau de trafic.");return}
+  if(!respId){respId=newId();try{localStorage.setItem("mob-repondant",respId)}catch(err){}}
+  data.repondant=respId;
+  const b=$id("send");b.disabled=true;say(m,"Envoi…");
+  try{await rpc("repondre_sondage",{r:data});say(m,"Merci ! Vos réponses sont enregistrées. Vous pouvez les modifier et renvoyer.");loadResults()}
+  catch(err){say(m,"Envoi impossible pour le moment, réessayez plus tard.")}
+  b.disabled=false;
+});
+
+/* commentaires publics : base de l'artefact claude.ai */
+let db=null,uid=null,owner=false,comments=[],cf="Tous";
 function renderComments(){
   const list=cf==="Tous"?comments:comments.filter(c=>c.theme===cf);
   say(document.getElementById("ccount"),comments.length?`(${comments.length})`:"");
@@ -2111,30 +2225,18 @@ function renderComments(){
   document.getElementById("clist").innerHTML=list.length?list.map(c=>`<div class="cmt"><div class="h"><span class="pill p-ok">${esc(c.theme)}</span><b>${esc(c.commune||"Commune non précisée")}</b>${c.lieu?`<span>· ${esc(c.lieu)}</span>`:""}<span>· ${new Date(c.t).toLocaleDateString("fr-BE")}</span>${(owner||c.doc===uid)?`<button type="button" class="btn" style="min-height:30px;padding:2px 10px;font-size:13px" data-del="${esc(c.doc)}|${esc(c.id)}">Retirer</button>`:""}</div><p>${esc(c.txt)}</p></div>`).join(""):'<p class="note">Aucun commentaire pour ce thème.</p>';
 }
 document.getElementById("cfilt").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b){cf=b.dataset.t;renderComments()}});
-function lock(msg){dbState.hidden=false;say(dbState,msg);document.querySelectorAll("#survey button,#cform button").forEach(b=>b.disabled=true)}
+function lock(msg){say($id("cmsg"),msg);document.querySelectorAll("#cform button").forEach(b=>b.disabled=true)}
 
 (async()=>{
-  if(!window.claude?.use){lock("La consultation en ligne n'est disponible que sur la version publiée du site.");return}
+  if(!window.claude?.use){lock("Les commentaires publics ne sont pas encore ouverts sur ce site.");return}
   db=await window.claude.use("db");const user=await window.claude.use("user");
-  if(!db){lock("Connectez-vous pour répondre et voir les résultats.");return}
+  if(!db){lock("Connectez-vous pour publier un commentaire.");return}
   uid=user?await user.id():null;owner=user?await user.isOwner():false;
   const canW=user?await user.can("data.write"):null;
-  if(!uid||canW===false)lock("Vous pouvez consulter les résultats ; pour répondre, il faut un accès « Contributeur » à ce site.");
-  const timer=setTimeout(()=>{dbState.hidden=false;say(dbState,"Les résultats ne sont pas encore joignables ; ils s'afficheront dès que la connexion revient.")},10000);
-  db.collection("sondage").onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer)}renderResults(s.docs.map(d=>d.data()));if(uid){const me=s.docs.find(d=>d.id===uid);if(me)say(document.getElementById("smsg"),"Vos réponses sont enregistrées ; vous pouvez les modifier et renvoyer.")}},e=>{clearTimeout(timer);lock("Les résultats sont indisponibles pour le moment.")});
+  if(!uid||canW===false)lock("Pour publier un commentaire, il faut un accès « Contributeur » à ce site.");
   db.collection("avis").onSnapshot(s=>{comments=s.docs.flatMap(d=>((d.data().items)||[]).map(it=>({...it,doc:d.id}))).filter(c=>typeof c.txt==="string").sort((a,b)=>b.t-a.t);renderComments()},()=>{});
 })();
 
-document.getElementById("survey").addEventListener("submit",async e=>{
-  e.preventDefault();const m=document.getElementById("smsg");
-  if(!db||!uid){say(m,"Réponse impossible sans connexion.");return}
-  const v=n=>document.querySelector(`[name=${n}]:checked`)?.value||"";
-  const data={commune:document.getElementById("q-commune").value,mode:v("mode"),dest:v("dest"),trafic:+v("trafic")||0,secu:+v("secu")||0,prio:[...document.querySelectorAll("[name=prio]:checked")].map(x=>x.value),t:Date.now()};
-  if(!data.commune||!data.mode){say(m,"Indiquez au moins votre commune et votre mode de déplacement.");return}
-  const b=document.getElementById("send");b.disabled=true;
-  try{await db.doc("sondage/"+uid).set(data);say(m,"Merci ! Vos réponses sont enregistrées.")}catch(err){say(m,err?.code==="invalid_argument"?"Votre accès ne permet pas de répondre.":"Envoi impossible pour le moment, réessayez.")}
-  b.disabled=false;
-});
 document.getElementById("cform").addEventListener("submit",async e=>{
   e.preventDefault();const m=document.getElementById("cmsg");
   if(!db||!uid){say(m,"Publication impossible sans connexion.");return}
@@ -2145,7 +2247,7 @@ document.getElementById("cform").addEventListener("submit",async e=>{
     const commune=document.getElementById("q-commune").value||"";
     const it={id:Date.now().toString(36),theme:document.getElementById("c-theme").value,lieu:document.getElementById("c-lieu").value.trim().slice(0,80),txt:txt.slice(0,800),commune,t:Date.now()};
     await ref.set({items:[it,...items].slice(0,20)});
-    document.getElementById("c-txt").value="";document.getElementById("c-lieu").value="";say(m,"Commentaire publié."+(commune?"":" Astuce : choisissez votre commune dans le questionnaire pour qu'elle apparaisse."));
+    document.getElementById("c-txt").value="";document.getElementById("c-lieu").value="";say(m,"Commentaire publié."+(commune?"":" Astuce : choisissez votre commune en haut du questionnaire pour qu'elle apparaisse."));
   }catch(err){say(m,err?.code==="quota_exceeded"?"La limite de commentaires est atteinte.":err?.code==="invalid_argument"?"Votre accès ne permet pas de publier.":"Publication impossible pour le moment.")}
   b.disabled=false;
 });
@@ -2155,6 +2257,71 @@ document.getElementById("clist").addEventListener("click",async e=>{
   if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmer le retrait";return}
   try{const ref=db.doc("avis/"+doc);const cur=await ref.get();const items=((cur.exists&&cur.data().items)||[]).filter(x=>x.id!==id);await ref.set({items})}catch(err){b.textContent="Échec"}
 });
+
+/* ---------- CHATBOT ---------- */
+// Deux moteurs : sur claude.ai (artefact), la capacité « sample » ; ailleurs, l'Edge Function Supabase « chat ».
+const CHAT_URL=CFG.supabaseUrl?CFG.supabaseUrl+"/functions/v1/chat":"";
+const CHAT_SUGG=["Quelles sont les alertes rouges à Limelette ?","Combien de véhicules passent avenue Lambermont ?","Que va changer le projet Samaya ?","Quelles actions donnent le plus de résultats pour peu d'effort ?"];
+const chatMsgs=[];let chatBusy=false,chatEngine=null,chatCtx=null;
+const cbtn=$id("chatbtn"),cpan=$id("chat"),clog=$id("chatlog"),cin=$id("chatin");
+if(CHAT_URL||window.claude?.use)cbtn.hidden=false;
+function mdLite(t){
+  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\[(s\d+)\]/g,(m,k)=>S[k]&&/^https:\/\//.test(S[k][1])?src([k]):m);
+  return t.split(/\n{2,}/).map(b=>{const ls=b.split("\n");return ls.every(l=>/^\s*[-*•] /.test(l))?`<ul>${ls.map(l=>`<li>${inl(l.replace(/^\s*[-*•] /,""))}</li>`).join("")}</ul>`:`<p>${ls.map(inl).join("<br>")}</p>`}).join("");
+}
+function bubble(cls,html){const d=document.createElement("div");d.className="chm "+cls;d.innerHTML=html;clog.appendChild(d);clog.scrollTop=clog.scrollHeight;return d}
+async function traficRue(nom,commune){
+  let D;try{D=await getOsm()}catch(e){return"Les données des rues sont indisponibles."}
+  const nm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),q=nm(nom).trim(),cq=nm(commune);
+  if(q.length<3)return"Donnez au moins 3 lettres du nom de la rue.";
+  const cn=i=>{const id=CIDS[D.s[i][1]];return id?CBY[id].n:"hors zone"};
+  const res=D.s.map((s,i)=>i).filter(i=>nm(D.s[i][0]).includes(q)&&(!cq||nm(cn(i)).includes(cq))).sort((a,b)=>D.s[b][3]-D.s[a][3]).slice(0,8);
+  if(!res.length)return`Aucune rue trouvée pour « ${nom} ».`;
+  return res.map(i=>{const s=D.s[i],X=D.sx[i]||{},top=(X.top||[]).map(([l,p])=>D.labs[l]+" "+p+" %").join(", ");return`${s[0]} (${cn(i)}, ${HN[s[2]]||"rue"}) : environ ${s[3]*10} véhicules/jour selon le modèle${X.m?`, ${X.m} véhicules/jour mesurés`:", aucun comptage"}${s[7]?", niveau "+["vert","orange","rouge"][s[7]]:""}${top?". Destinations à l'heure de pointe : "+top:""}`}).join("\n");
+}
+const CHAT_RULES=`Tu es l'assistant du site « Mobilité Centre Brabant wallon ». Réponds en français, de façon claire et concise (quelques phrases, une courte liste si utile). Appuie-toi uniquement sur la base de connaissances ci-dessous et sur l'outil trafic_rue ; si l'information manque, dis-le, n'invente aucun chiffre. Cite tes sources avec leurs identifiants entre crochets, par exemple [s12]. Distingue une mesure d'une estimation du modèle (ordre de grandeur, environ ±40 %). Reste neutre. Hors sujet : réponds en une phrase que tu es limité à la mobilité dans cette région.`;
+async function pickEngine(){
+  if(chatEngine)return chatEngine;
+  if(window.claude?.use){const s=await window.claude.use("sample");if(s){chatEngine={k:"sample",s};return chatEngine}}
+  if(CHAT_URL){chatEngine={k:"fetch"};return chatEngine}
+  return null;
+}
+async function askSample(s,el){
+  if(!chatCtx)chatCtx=await fetch("contexte.md").then(r=>r.ok?r.text():"").catch(()=>"");
+  const hist=chatMsgs.slice(-16).map(m=>({role:m.role,content:m.content}));
+  hist[0]={role:"user",content:`${CHAT_RULES}\n\n<base_de_connaissances>\n${chatCtx}\n</base_de_connaissances>\n\nQuestion : ${hist[0].content}`};
+  const r=await s(hist,{cache:false,tools:[{name:"trafic_rue",description:"Cherche une rue par son nom (partiel, sans accents) et renvoie le trafic journalier estimé, le comptage s'il existe, le niveau et les destinations à l'heure de pointe.",inputSchema:{type:"object",properties:{nom:{type:"string"},commune:{type:"string"}},required:["nom"]},execute:i=>traficRue(i.nom,i.commune)}],onText:({text})=>{el.classList.remove("w");el.innerHTML=mdLite(text);clog.scrollTop=clog.scrollHeight}});
+  return r.text;
+}
+async function askFetch(){
+  const r=await fetch(CHAT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chatMsgs.slice(-16)})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.erreur||"Le service est indisponible pour le moment.");
+  return j.reponse;
+}
+async function chatAsk(q){
+  q=q.trim().slice(0,1500);if(!q||chatBusy)return;
+  $id("chatsugg")?.remove();
+  chatMsgs.push({role:"user",content:q});bubble("u",esc(q));
+  const el=bubble("a w","…");chatBusy=true;$id("chatsend").disabled=true;
+  try{
+    const eng=await pickEngine();if(!eng)throw new Error("Le chatbot n'est pas disponible sur cette version du site.");
+    const t=eng.k==="sample"?await askSample(eng.s,el):await askFetch();
+    el.classList.remove("w");el.innerHTML=mdLite(t||"");chatMsgs.push({role:"assistant",content:t||""});
+  }catch(err){
+    el.remove();chatMsgs.pop();
+    const msg=err?.code==="rate_limited"?"Trop de questions en peu de temps, réessayez dans un moment.":err?.code==="not_granted"?"Le chatbot n'a pas été autorisé.":err?.message||"Erreur.";
+    bubble("e",esc(msg));
+  }
+  chatBusy=false;$id("chatsend").disabled=false;clog.scrollTop=clog.scrollHeight;
+}
+$id("chatsugg").innerHTML=CHAT_SUGG.map(s=>`<button type="button">${esc(s)}</button>`).join("");
+$id("chatsugg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)chatAsk(b.textContent)});
+cbtn.addEventListener("click",()=>{cpan.hidden=false;cbtn.hidden=true;cin.focus()});
+$id("chatclose").addEventListener("click",()=>{cpan.hidden=true;cbtn.hidden=false;cbtn.focus()});
+$id("chatform").addEventListener("submit",e=>{e.preventDefault();const q=cin.value;cin.value="";chatAsk(q)});
+cin.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$id("chatform").requestSubmit()}});
+cpan.addEventListener("keydown",e=>{if(e.key==="Escape")$id("chatclose").click()});
 
 }
 </script>

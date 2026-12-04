@@ -12,6 +12,14 @@ Diagnostic de mobilité d'Ottignies-Louvain-la-Neuve et de sept communes voisine
   - `traffic.py` affecte les trajets de l'heure de pointe du matin sur le réseau ;
   - `tr.py` applique les seuils par rue ; `build.py` produit `osm-data.json`.
 - `video/` : scripts qui extraient le plan du quartier de Limelette pour l'animation.
+- `contexte.md` : base de connaissances du chatbot, générée par `chatbot/build.mjs` à partir des données du site.
+- `supabase/` : sondage « Le trafic dans votre rue » (SQL) et relais du chatbot (Edge Function). Mise en service : [supabase/README.md](supabase/README.md).
+
+## Chatbot et sondage
+
+Le bouton « Poser une question » ouvre un assistant qui répond à partir des données du site et cite ses sources. Sur claude.ai, il utilise le compte Claude du visiteur ; sur le site public, il passe par l'Edge Function Supabase, qui garde la clé Anthropic côté serveur.
+
+La page Consultation propose un sondage anonyme sur le trafic, le bruit et la sécurité dans la rue du répondant. Tant que `CFG` n'est pas renseigné dans `index.html`, le sondage reste fermé.
 
 Les téléchargements OpenStreetMap bruts ne sont pas versionnés : `fetch.sh` les récupère.
 
