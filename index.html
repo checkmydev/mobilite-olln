@@ -2198,11 +2198,16 @@ function renderResults(R){
   $id("results").innerHTML=h;
 }
 async function loadResults(){try{renderResults(await rpc("resultats_sondage"))}catch(e){$id("results").innerHTML='<p class="note">Les résultats sont indisponibles pour le moment.</p>'}}
-if(SUPA){loadResults();if(respId)say($id("smsg"),"Vous avez déjà répondu depuis ce navigateur ; un nouvel envoi remplacera vos réponses.")}
+const PUBLIC_URL="https://checkmydev.github.io/mobilite-olln/#consultation";
+if(window.claude?.use){ // aperçu claude.ai : les appels vers Supabase y sont bloqués
+  $id("send").disabled=true;dbState.hidden=false;
+  dbState.innerHTML=`Le sondage se remplit sur le site public : <a href="${PUBLIC_URL}" target="_blank" rel="noopener">checkmydev.github.io/mobilite-olln</a>.`;
+  $id("results").innerHTML=`<p class="note">Résultats disponibles sur le <a href="${PUBLIC_URL}" target="_blank" rel="noopener">site public</a>.</p>`;
+}else if(SUPA){loadResults();if(respId)say($id("smsg"),"Vous avez déjà répondu depuis ce navigateur ; un nouvel envoi remplacera vos réponses.")}
 else{$id("results").innerHTML='<p class="note">Le sondage n\'est pas encore ouvert.</p>';$id("send").disabled=true;say($id("smsg"),"Le sondage sera ouvert prochainement.")}
 
 $id("survey").addEventListener("submit",async e=>{
-  e.preventDefault();const m=$id("smsg");if(!SUPA)return;
+  e.preventDefault();const m=$id("smsg");if(!SUPA||window.claude?.use)return;
   const v=n=>document.querySelector(`[name="${n}"]:checked`)?.value||"";
   const vs=n=>[...document.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
   const data={commune:$id("q-commune").value,rue:$id("q-rue").value.trim(),commentaire:$id("q-commentaire").value.trim()};
