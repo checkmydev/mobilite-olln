@@ -144,6 +144,7 @@ const rues = osm.s.map((s, i) => {
     x.m || 0, // véhicules par jour mesurés (0 = pas de comptage)
     ["vert", "orange", "rouge"][s[7]] || "", // niveau
     (x.top || []).map(([l, p]) => `${osm.labs[l]} ${p} %`).join(", "), // destinations à l'heure de pointe
+    (x.org || []).map(([l, p]) => `${osm.olabs[l]} ${p} %`).join(", "), // communes de départ
   ];
 });
 
@@ -153,7 +154,7 @@ fs.writeFileSync(
   path.join(root, "supabase/functions/chat/donnees.ts"),
   "// Fichier généré par chatbot/build.mjs — ne pas modifier à la main.\n" +
     `export const CONTEXTE = ${JSON.stringify(contexte)};\n` +
-    `// [nom, commune, type, véh./jour modèle, véh./jour mesurés, niveau, destinations]\n` +
-    `export const RUES: [string, string, string, number, number, string, string][] = ${JSON.stringify(rues)};\n`
+    `// [nom, commune, type, véh./jour modèle, véh./jour mesurés, niveau, destinations, communes de départ]\n` +
+    `export const RUES: [string, string, string, number, number, string, string, string][] = ${JSON.stringify(rues)};\n`
 );
 console.log(`contexte.md : ${contexte.length} caractères ; ${rues.length} rues`);

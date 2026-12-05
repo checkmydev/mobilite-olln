@@ -116,9 +116,12 @@ for x in E:
         if k in nid:rn.append(nid[k]);rw.append(L)
 rn=np.array(rn);rw=np.array(rw);kk=SCC[rn];rn=rn[kk];rw=rw[kk];pts=co[rn]
 O=np.zeros(N)
-for n,(pop,cph) in POP.items():
+# origine des trajets par commune (colonnes = ordre de POP), pour la décomposition par origine
+OC=np.zeros((N,len(POP)))
+for ci,(n,(pop,cph)) in enumerate(POP.items()):
     m=inside(pts,segs[n]);trips=pop/2.3*cph*float(os.environ.get('RATE','0.17'))
     O[rn[m]]+=rw[m]/rw[m].sum()*trips
+    OC[rn[m],ci]+=rw[m]/rw[m].sum()*trips  # même règle que O (doublons non cumulés)
     print(n,m.sum(),round(trips))
 print('origins total',round(O.sum()))
 TGT=np.array([TS[d] for d in DN]);TGT=TGT/TGT.sum()*O.sum()
@@ -127,8 +130,9 @@ DW=np.array([TS[d] for d in DN],float)
 EXIN={'nam_e411':2500,'bxl_e411':1500,'n4_s':900,'n25_w':800,'n243':800,'n25_n':600,'n5_n':400,'n275_n':400}
 TH=float(os.environ.get('TH','1.2'))
 THRU=[('nam_e411','bxl',3000),('bxl_e411','nam_e411',2000),('n25_w','n25_n',220),('n25_n','n25_w',220),('n25_w','nam_e411',300),('nam_e411','n25_w',300),('n25_w','n243',150),('n243','n25_w',150),('n4_s','bxl',300),('bxl_e411','n4_s',200),('n243','bxl',300),('bxl_e411','n243',150)]
+NC=len(POP)+1  # communes + « extérieur » (trafic entrant et de transit)
 def run():
-    flow=np.zeros(M);pdest=None
+    flow=np.zeros(M);pdest=None;porig=None
     cost=t0e.copy()
     K=6
     for it in range(K):
@@ -142,35 +146,48 @@ def run():
             tot=(share*O[None,:]).sum(1);bj*=np.where(tot>0,TGT/np.maximum(tot,1e-9),1)
         share=imp*bj[:,None];share=share/np.maximum(share.sum(0),1e-12)
         if it==0:print('dest totals',{DN[j]:int((share[j]*O).sum()) for j in range(len(DI))})
-        aon=np.zeros(M);pd=np.zeros((len(DI),M))
+        aon=np.zeros(M);pd=np.zeros((len(DI),M));po=np.zeros((NC,M))
         # edge lookup for tree: edge from n to pred[n] (forward graph u=n,v=pred)
         key={}
         order_cost=cost
         for j in range(len(DI)):
             dem=O*share[j]
+            # demande par origine : une colonne par commune, la dernière pour l'extérieur
+            F=np.zeros((N,NC));F[:,:-1]=OC*share[j][:,None]
             if j>=NI:
                 for g,v in EXIN.items():dem[G[g]]+=v*DW[j]/DW[NI:].sum()
             for _o,_d,_v in THRU:
                 if DN[j]==_d:dem[G[_o]]+=_v*TH
+            F[:,-1]=dem-O*share[j]
             p=pred[j];d=dist[j];ok=np.isfinite(d)&(p>=0)
             if it==0:print(DN[j],ok.sum())
             idx=np.where(ok)[0];idx=idx[np.argsort(-d[idx])]
             f=dem.copy()
             for n in idx:
                 f[p[n]]+=f[n]
+            # même accumulation le long de l'arbre, colonne par colonne
+            pidx=p[idx]
+            for c in range(NC):
+                fc=F[:,c].copy()
+                if fc.any():
+                    for n,q in zip(idx,pidx):fc[q]+=fc[n]
+                    F[:,c]=fc
             # map node->edge
-            ee=edge_of(idx,p[idx])
+            ee=edge_of(idx,pidx)
             np.add.at(pd[j],ee,f[idx])
+            for c in range(NC):np.add.at(po[c],ee,F[idx,c])
         aon=pd.sum(0)
         lam=1/(it+1);flow=(1-lam)*flow+lam*aon
         pdest=pd if pdest is None else (1-lam)*pdest+lam*pd
+        porig=po if porig is None else (1-lam)*porig+lam*po
         cost=t0e*(1+0.15*(flow/ec)**4)
         print('iter',it,round(time.time()-t0,1),'max v/c',round((flow/ec).max(),2))
-    return flow,pdest
+    return flow,pdest,porig
 # edge lookup (u,v)->cheapest edge
 ek={}
 for i in np.argsort(-t0e):ek[(int(eu[i]),int(ev[i]))]=i
 def edge_of(us,vs):return np.array([ek[(int(u),int(v))] for u,v in zip(us,vs)],dtype=int)
-flow,pdest=run()
-np.savez('flow.npz',flow=flow,pdest=pdest,ew=ew,eu=eu,ev=ev,el=el)
-json.dump({'DN':DN},open('dn.json','w'))
+flow,pdest,porig=run()
+print('controle origine/flux',round(float(np.abs(porig.sum(0)-flow).max()),3))
+np.savez('flow.npz',flow=flow,pdest=pdest,porig=porig,ew=ew,eu=eu,ev=ev,el=el)
+json.dump({'DN':DN,'ORIG':list(POP)+['Extérieur']},open('dn.json','w'))

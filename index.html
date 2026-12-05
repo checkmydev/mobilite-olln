@@ -1648,7 +1648,9 @@ function showDetail(t,fly){
   if(k==="w"&&OSM){const S=OSM.s[i],X=sx(i),d=S[3]*10,kk=KK[S[7]],hr=S[2],loc=hr>=4,inh=S[8];ll=[S[5]/1e5,S[6]/1e5];z=3.4;bb=sBB(i);
     const lim=loc?[2000,3000]:hr===3?(inh?[3000,6000]:[7500,0]):hr===2&&inh?[3000,6000]:null,typ=loc?"une rue de quartier":inh?"une route bordée d'habitations":"une route de liaison hors zone habitée";
     const tops=(X.top||[]).map(([l,p])=>`<div class="kv"><span>${esc(OSM.labs[l])}</span><i style="width:${p}%"></i><b>${p} %</b></div>`).join("");
-    const topH=tops?`<p style="margin-bottom:4px"><b>Où va ce trafic</b> (modèle, heure de pointe du matin)</p><div class="kvs">${tops}</div>`:"";
+    const orgs=(X.org||[]).map(([l,p])=>`<div class="kv"><span>${esc(OSM.olabs?.[l]||"")}</span><i style="width:${p}%"></i><b>${p} %</b></div>`).join("");
+    const orgH=orgs?`<p style="margin-bottom:4px"><b>D'où vient ce trafic</b> (commune de départ, modèle, heure de pointe du matin)</p><div class="kvs">${orgs}</div><p class="note">Soit environ ${fR(sD(i)*X.org[0][1]/100)} véhicules par jour venant de ${esc(OSM.olabs[X.org[0][0]])} ${EST}. Parts calculées sur le tronçon le plus chargé, ordre de grandeur.</p>`:"";
+    const topH=(tops?`<p style="margin-bottom:4px"><b>Où va ce trafic</b> (modèle, heure de pointe du matin)</p><div class="kvs">${tops}</div>`:"")+orgH;
     const sub=`${esc(sComN(i))} · ${HN[hr]||"rue"}${S[4]?" · "+String(S[4]/100).replace(".",",")+" km":""}`;
     const lk=[["Avenue Lambermont",0],["Rue du Buston",0],["Place de l'Europe",0]].map(([n,c])=>[n,sFind(n,c)]).filter(([n,j])=>j>=0&&j!==i);
     const lkH=lk.length&&(X.m||/Lambermont|Buston/.test(S[0]))&&S[1]===0?`<p style="margin:10px 0 0"><b>Rues voisines</b></p><div class="rel">${lk.map(([n,j])=>`<button type="button" data-t="w${j}" style="--c:${sCol(j)}">${esc(n)} · ${sx(j).m?fR(sx(j).m)+" mesurés":"≈ "+fR(sD(j))}</button>`).join("")}</div>`:"";
@@ -2282,7 +2284,7 @@ async function traficRue(nom,commune){
   const cn=i=>{const id=CIDS[D.s[i][1]];return id?CBY[id].n:"hors zone"};
   const res=D.s.map((s,i)=>i).filter(i=>nm(D.s[i][0]).includes(q)&&(!cq||nm(cn(i)).includes(cq))).sort((a,b)=>D.s[b][3]-D.s[a][3]).slice(0,8);
   if(!res.length)return`Aucune rue trouvée pour « ${nom} ».`;
-  return res.map(i=>{const s=D.s[i],X=D.sx[i]||{},top=(X.top||[]).map(([l,p])=>D.labs[l]+" "+p+" %").join(", ");return`${s[0]} (${cn(i)}, ${HN[s[2]]||"rue"}) : environ ${s[3]*10} véhicules/jour selon le modèle${X.m?`, ${X.m} véhicules/jour mesurés`:", aucun comptage"}${s[7]?", niveau "+["vert","orange","rouge"][s[7]]:""}${top?". Destinations à l'heure de pointe : "+top:""}`}).join("\n");
+  return res.map(i=>{const s=D.s[i],X=D.sx[i]||{},top=(X.top||[]).map(([l,p])=>D.labs[l]+" "+p+" %").join(", ");return`${s[0]} (${cn(i)}, ${HN[s[2]]||"rue"}) : environ ${s[3]*10} véhicules/jour selon le modèle${X.m?`, ${X.m} véhicules/jour mesurés`:", aucun comptage"}${s[7]?", niveau "+["vert","orange","rouge"][s[7]]:""}${top?". Destinations à l'heure de pointe : "+top:""}${X.org?". Communes de départ : "+X.org.map(([l,p])=>D.olabs[l]+" "+p+" %").join(", "):""}`}).join("\n");
 }
 const CHAT_RULES=`Tu es l'assistant du site « Mobilité Centre Brabant wallon ». Réponds en français, de façon claire et concise (quelques phrases, une courte liste si utile). Appuie-toi uniquement sur la base de connaissances ci-dessous et sur l'outil trafic_rue ; si l'information manque, dis-le, n'invente aucun chiffre. Cite tes sources avec leurs identifiants entre crochets, par exemple [s12]. Distingue une mesure d'une estimation du modèle (ordre de grandeur, environ ±40 %). Reste neutre. Hors sujet : réponds en une phrase que tu es limité à la mobilité dans cette région.`;
 async function pickEngine(){
@@ -2295,7 +2297,7 @@ async function askSample(s,el){
   if(!chatCtx)chatCtx=await fetch("contexte.md").then(r=>r.ok?r.text():"").catch(()=>"");
   const hist=chatMsgs.slice(-16).map(m=>({role:m.role,content:m.content}));
   hist[0]={role:"user",content:`${CHAT_RULES}\n\n<base_de_connaissances>\n${chatCtx}\n</base_de_connaissances>\n\nQuestion : ${hist[0].content}`};
-  const r=await s(hist,{cache:false,tools:[{name:"trafic_rue",description:"Cherche une rue par son nom (partiel, sans accents) et renvoie le trafic journalier estimé, le comptage s'il existe, le niveau et les destinations à l'heure de pointe.",inputSchema:{type:"object",properties:{nom:{type:"string"},commune:{type:"string"}},required:["nom"]},execute:i=>traficRue(i.nom,i.commune)}],onText:({text})=>{el.classList.remove("w");el.innerHTML=mdLite(text);clog.scrollTop=clog.scrollHeight}});
+  const r=await s(hist,{cache:false,tools:[{name:"trafic_rue",description:"Cherche une rue par son nom (partiel, sans accents) et renvoie le trafic journalier estimé, le comptage s'il existe, le niveau, les destinations et les communes de départ du trafic à l'heure de pointe.",inputSchema:{type:"object",properties:{nom:{type:"string"},commune:{type:"string"}},required:["nom"]},execute:i=>traficRue(i.nom,i.commune)}],onText:({text})=>{el.classList.remove("w");el.innerHTML=mdLite(text);clog.scrollTop=clog.scrollHeight}});
   return r.text;
 }
 async function askFetch(){

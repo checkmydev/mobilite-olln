@@ -6,3 +6,6 @@ node_modules/
 supabase/.temp/
 supabase/.branches/
 index.test.html
+modele/*.json
+modele/*.npz
+modele/run.log

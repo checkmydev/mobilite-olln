@@ -33,7 +33,7 @@ const OUTILS: Anthropic.Beta.BetaTool[] = [
   {
     name: "trafic_rue",
     description:
-      "Cherche une rue par son nom (recherche partielle, sans tenir compte des accents) et renvoie pour chaque rue trouvée : commune, type de voirie, trafic journalier estimé par le modèle, comptage s'il existe, niveau (vert/orange/rouge) et destinations du trafic à l'heure de pointe du matin.",
+      "Cherche une rue par son nom (recherche partielle, sans tenir compte des accents) et renvoie pour chaque rue trouvée : commune, type de voirie, trafic journalier estimé par le modèle, comptage s'il existe, niveau (vert/orange/rouge), destinations et communes de départ du trafic à l'heure de pointe du matin.",
     input_schema: {
       type: "object",
       properties: {
@@ -58,11 +58,12 @@ function traficRue(nom: string, commune?: string): string {
     .slice(0, 8);
   if (!res.length) return `Aucune rue trouvée pour « ${nom} ».`;
   return res
-    .map(([n, com, type, est, mes, niv, top]) =>
+    .map(([n, com, type, est, mes, niv, top, org]) =>
       `${n} (${com}, ${type}) : environ ${est} véhicules/jour selon le modèle` +
       (mes ? `, ${mes} véhicules/jour mesurés` : ", aucun comptage") +
       (niv ? `, niveau ${niv}` : "") +
-      (top ? `. Destinations à l'heure de pointe : ${top}` : "")
+      (top ? `. Destinations à l'heure de pointe : ${top}` : "") +
+      (org ? `. Communes de départ de ce trafic : ${org} (parts du modèle sur le tronçon le plus chargé)` : "")
     )
     .join("\n");
 }

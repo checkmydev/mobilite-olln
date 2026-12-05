@@ -11,6 +11,7 @@ Diagnostic de mobilité d'Ottignies-Louvain-la-Neuve et de sept communes voisine
   - `fetch.sh` télécharge les données OpenStreetMap via Overpass ;
   - `traffic.py` affecte les trajets de l'heure de pointe du matin sur le réseau ;
   - `tr.py` applique les seuils par rue ; `build.py` produit `osm-data.json`.
+  - `traffic.py` retient aussi la commune de départ de chaque trajet ; `origines.py` ajoute ensuite à `osm-data.json` la répartition par commune d'origine du tronçon le plus chargé de chaque rue (champ `org`), sans modifier les volumes publiés. Exemple : avenue Lambermont, environ 43 % du trafic vient de Rixensart.
 - `video/` : scripts qui extraient le plan du quartier de Limelette pour l'animation.
 - `contexte.md` : base de connaissances du chatbot, générée par `chatbot/build.mjs` à partir des données du site.
 - `supabase/` : sondage « Le trafic dans votre rue » (SQL) et relais du chatbot (Edge Function). Mise en service : [supabase/README.md](supabase/README.md).
